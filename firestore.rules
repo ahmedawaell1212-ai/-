@@ -1,0 +1,110 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidStringList(data, fieldName, maxLen, maxItemLen) {
+      return !(fieldName in data) || (
+        data[fieldName] is list &&
+        data[fieldName].size() <= maxLen &&
+        (data[fieldName].size() == 0 || (data[fieldName][0] is string && data[fieldName][0].size() <= maxItemLen))
+      );
+    }
+
+    function isValidBrand(data) {
+      return data.name is string && data.name.size() >= 1 && data.name.size() <= 80 &&
+             data.industry is string && data.industry.size() >= 1 && data.industry.size() <= 60 &&
+             data.audience is string && data.audience.size() <= 300 &&
+             data.tone is string && data.tone.size() >= 1 && data.tone.size() <= 40 &&
+             data.dialect is string && data.dialect.size() >= 1 && data.dialect.size() <= 40 &&
+             data.usp is string && data.usp.size() <= 400 &&
+             (!('slogan' in data) || (data.slogan is string && data.slogan.size() <= 200)) &&
+             (!('mission' in data) || (data.mission is string && data.mission.size() <= 600)) &&
+             isValidStringList(data, 'colorPalette', 6, 30) &&
+             isValidStringList(data, 'voicePillars', 6, 60) &&
+             data.activeFlag is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidAssetType(value) {
+      return value in ['CAMPAIGN', 'COPY', 'HOOKS', 'SCRIPT', 'AUDIT', 'IMAGE_PROMPT', 'CHAT_NOTE', 'REWRITE'];
+    }
+
+    function isValidAsset(data) {
+      return data.brandId is string && data.brandId.size() <= 128 &&
+             data.brandName is string && data.brandName.size() <= 80 &&
+             data.assetType is string && isValidAssetType(data.assetType) &&
+             data.platform is string && data.platform.size() <= 40 &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 140 &&
+             data.content is string && data.content.size() >= 1 && data.content.size() <= 20000 &&
+             (!('score' in data) || (data.score is int && data.score >= 0 && data.score <= 100)) &&
+             data.pinned is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/brands/{brandId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(brandId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(brandId) &&
+                       incoming().keys().hasAll(['name', 'industry', 'audience', 'tone', 'dialect', 'usp', 'activeFlag', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['name', 'industry', 'audience', 'tone', 'dialect', 'usp', 'slogan', 'mission', 'colorPalette', 'voicePillars', 'activeFlag', 'createdAt', 'updatedAt']) &&
+                       isValidBrand(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(brandId) &&
+                       isValidBrand(incoming()) &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['name', 'industry', 'audience', 'tone', 'dialect', 'usp', 'slogan', 'mission', 'colorPalette', 'voicePillars', 'activeFlag', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(brandId);
+    }
+
+    match /users/{userId}/assets/{assetId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(assetId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(assetId) &&
+                       incoming().keys().hasAll(['brandId', 'brandName', 'assetType', 'platform', 'title', 'content', 'pinned', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['brandId', 'brandName', 'assetType', 'platform', 'title', 'content', 'score', 'pinned', 'createdAt', 'updatedAt']) &&
+                       isValidAsset(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(assetId) &&
+                       isValidAsset(incoming()) &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['brandId', 'brandName', 'platform', 'title', 'content', 'score', 'pinned', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(assetId);
+    }
+  }
+}

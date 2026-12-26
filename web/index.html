@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مُلهِم | استوديو البراند والإعلانات بالذكاء الاصطناعي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar / Mobile Bottom Nav -->
+    <aside class="sidebar" aria-label="التنقل الرئيسي">
+      <div class="brand-lockup">
+        <img src="assets/logo.jpg" alt="شعار ملهم" class="brand-logo" />
+        <div>
+          <div class="brand-title">مُلهِم</div>
+          <div class="brand-sub">استوديو البراند والإعلانات</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-btn active" data-tab="studio">✨ <span>الاستوديو</span></button>
+        <button class="nav-btn" data-tab="lab">🎯 <span>المصنع</span></button>
+        <button class="nav-btn" data-tab="visual">🎨 <span>البصريات</span></button>
+        <button class="nav-btn" data-tab="music">🎵 <span>الموسيقى</span></button>
+        <button class="nav-btn" data-tab="chat">💬 <span>المستشار</span></button>
+        <button class="nav-btn" data-tab="library">📁 <span>براندي</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="guest-pill" id="guestStatusPill">وضع الضيف • حفظ محلي</div>
+        <button class="ghost-btn full" id="openSettingsBtn">⚙️ إعدادات الذكاء الاصطناعي</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-brand-mobile">
+          <img src="assets/logo.jpg" alt="شعار ملهم" class="brand-logo sm" />
+          <strong>مُلهِم</strong>
+        </div>
+        <div class="topbar-chips">
+          <div class="topbar-status" id="activeBrandChip">لا يوجد براند نشط بعد</div>
+          <div class="topbar-status subtle" id="apiKeyStatusChip">مفتاح AI: غير مضاف</div>
+        </div>
+        <button class="ghost-btn mobile-settings" id="openSettingsBtnMobile" aria-label="الإعدادات">⚙️</button>
+      </header>
+
+      <!-- TAB 1: STUDIO HOME -->
+      <section class="tab-panel active" id="tab-studio">
+        <div class="hero-card">
+          <img src="assets/hero.jpg" alt="استوديو ملهم" class="hero-img" />
+          <div class="hero-overlay">
+            <span class="hero-badge" id="heroBrandBadge">ابدأ ببناء هوية براندك</span>
+            <h1 id="heroTitle">كل قوى الذكاء الاصطناعي لإعلاناتك</h1>
+            <p>نسخة الويب للابتوب والموبايل — تعمل مباشرة كضيف بدون تسجيل دخول مع حفظ محلي وتصدير/استيراد JSON.</p>
+            <div class="hero-meta">
+              <span id="heroAssetsCount">0 أصل محفوظ</span>
+              <span>•</span>
+              <span class="accent-teal">8 أدوات AI متكاملة</span>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="section-title">أدوات مُلهِم بالذكاء الاصطناعي</h2>
+        <div class="tools-grid">
+          <button class="tool-card" data-goto="lab" data-mode="campaign">
+            <span class="tool-badge gold">خطة كاملة</span>
+            <h3>🎯 مهندس الحملات</h3>
+            <p>هوكس، عناوين، توزيع ميزانية، جدول نشر ومؤشرات أداء.</p>
+          </button>
+          <button class="tool-card" data-goto="lab" data-mode="copy">
+            <span class="tool-badge teal">مباشر</span>
+            <h3>✍️ كاتب الإعلانات</h3>
+            <p>نسخ إعلانية جاهزة بأساليب AIDA و PAS لمختلف المنصات.</p>
+          </button>
+          <button class="tool-card" data-goto="lab" data-mode="hooks">
+            <span class="tool-badge amber">اختبار</span>
+            <h3>⚡ هوكس و A/B</h3>
+            <p>5 افتتاحيات توقف التمرير لكل منصة مع سبب نجاح كل زاوية.</p>
+          </button>
+          <button class="tool-card" data-goto="lab" data-mode="script">
+            <span class="tool-badge violet">TTS</span>
+            <h3>🎙️ سكربت وصوت عربي</h3>
+            <p>سكربت ريلز/تيك توك مع قراءة صوتية فورية داخل المتصفح.</p>
+          </button>
+          <button class="tool-card" data-goto="visual">
+            <span class="tool-badge blue">رؤية AI</span>
+            <h3>🔍 محلّل الإعلانات</h3>
+            <p>ارفع صورة منتج أو إعلان لتحليلها وتقييمها مع برومبت تصميم احترافي.</p>
+          </button>
+          <button class="tool-card" data-goto="music">
+            <span class="tool-badge pink">Lyria 4</span>
+            <h3>🎵 استوديو الموسيقى</h3>
+            <p>أغاني إعلانية كاملة (WAV)، صورة إلى أغنية، ولوب 30 ثانية مع تعديل الطبقات.</p>
+          </button>
+          <button class="tool-card" data-goto="chat">
+            <span class="tool-badge emerald">أدوار AI</span>
+            <h3>💬 مستشار ملهم</h3>
+            <p>4 نماذج Gemini (Carbon / Neon / Helium / Flash) بأدوار متخصصة.</p>
+          </button>
+          <button class="tool-card" data-goto="library">
+            <span class="tool-badge gold">محلي + JSON</span>
+            <h3>📁 براندي والمكتبة</h3>
+            <p>احفظ هويات متعددة وصدّر أو استورد مكتبتك كاملة بين الأجهزة.</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 2: CAMPAIGN & COPY LAB -->
+      <section class="tab-panel" id="tab-lab">
+        <div class="panel-head">
+          <h2>مصنع الإعلانات والحملات</h2>
+          <p class="muted">يتم دمج بيانات براندك النشط تلقائياً مع كل طلب ذكاء اصطناعي.</p>
+        </div>
+
+        <div class="chip-row" id="labModeRow">
+          <button class="chip active" data-mode="campaign">حملة كاملة</button>
+          <button class="chip" data-mode="copy">كاتب إعلان</button>
+          <button class="chip" data-mode="hooks">هوكس و A/B</button>
+          <button class="chip" data-mode="script">سكربت وصوت</button>
+        </div>
+
+        <div class="card form-card">
+          <label class="field-label" for="labOfferInput">اشرح المنتج أو العرض أو الفكرة</label>
+          <textarea id="labOfferInput" rows="3" placeholder="مثال: قهوة مختصة محمصة يومياً مع توصيل خلال ساعة وخصم 25% لأول طلب"></textarea>
+
+          <div class="grid-2">
+            <div>
+              <label class="field-label" for="labPlatform">المنصة</label>
+              <select id="labPlatform">
+                <option>Instagram</option>
+                <option>TikTok</option>
+                <option>Facebook</option>
+                <option>Snapchat</option>
+                <option>Google Ads</option>
+                <option>LinkedIn</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="labDialect">اللهجة</label>
+              <select id="labDialect">
+                <option>مصري احترافي</option>
+                <option>خليجي راقي</option>
+                <option>فصحى عصرية</option>
+                <option>شامي لطيف</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="primary-btn full" id="labGenerateBtn">✨ توليد بالذكاء الاصطناعي</button>
+        </div>
+
+        <div class="card result-card hidden" id="labResultCard">
+          <div class="result-meta" id="labResultMeta">النتيجة</div>
+          <pre class="result-text" id="labResultText"></pre>
+          <div class="action-bar">
+            <button class="ghost-btn" id="labCopyBtn">📋 نسخ</button>
+            <button class="ghost-btn" id="labSpeakBtn">🔊 استمع</button>
+            <button class="ghost-btn" id="labStopSpeakBtn">⏹ إيقاف الصوت</button>
+            <button class="primary-btn" id="labSaveBtn">⭐ حفظ بالمكتبة</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: VISUAL STUDIO -->
+      <section class="tab-panel" id="tab-visual">
+        <div class="panel-head">
+          <h2>الاستوديو البصري وتحليل الإعلانات</h2>
+          <p class="muted">ارفع صورة منتج أو إعلان لتحليلها وتقييمها أو حسّن وصف التصميم (Prompt Enhancer).</p>
+        </div>
+
+        <div class="card form-card">
+          <label class="field-label" for="visualFileInput">ارفع صورة منتج أو إعلان للتحليل (اختياري)</label>
+          <input type="file" id="visualFileInput" accept="image/*" />
+          <div class="preview-wrap hidden" id="visualPreviewWrap">
+            <img id="visualPreview" class="image-preview" alt="معاينة الصورة" />
+            <button class="ghost-btn" id="clearVisualImageBtn">إزالة الصورة</button>
+          </div>
+
+          <label class="field-label" for="visualNoteInput">هدف الإعلان أو وصف الفكرة البصرية</label>
+          <textarea id="visualNoteInput" rows="3" placeholder="مثال: زجاجة عطر ذهبية على رخام أسود مع إضاءة دافئة"></textarea>
+
+          <div class="grid-2">
+            <button class="ghost-btn" id="enhancePromptBtn">✨ تحسين برومبت التصميم</button>
+            <button class="primary-btn" id="analyzeImageBtn">🔍 تحليل الصورة وتقييمها</button>
+          </div>
+        </div>
+
+        <div class="card result-card hidden" id="visualResultCard">
+          <div class="result-meta" id="visualResultMeta">تقرير البصريات</div>
+          <pre class="result-text" id="visualResultText"></pre>
+          <div class="action-bar">
+            <button class="ghost-btn" id="visualCopyBtn">📋 نسخ</button>
+            <button class="primary-btn" id="visualSaveBtn">⭐ حفظ بالمكتبة</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: MUSIC STUDIO (LYRIA) -->
+      <section class="tab-panel" id="tab-music">
+        <div class="panel-head">
+          <h2>استوديو موسيقى الإعلانات (Lyria)</h2>
+          <p class="muted">ألّف أغاني كاملة (WAV)، حوّل صورة منتجك إلى أغنية، أو أنتج لوب 30 ثانية مع تعديل متعدد الجولات.</p>
+        </div>
+
+        <div class="card form-card">
+          <label class="field-label">اختر محرك الموسيقى</label>
+          <div class="music-models-grid" id="musicModelRow">
+            <button class="music-model-card active" data-model="lyria-4">
+              <strong>Lyria 4 • استوديو كامل</strong>
+              <span class="tool-badge gold">افتراضي • WAV</span>
+              <small class="muted">أغنية كاملة، مرجع صوتي، وتعديل الطبقات في عدة جولات</small>
+            </button>
+            <button class="music-model-card" data-model="lyria-3.5">
+              <strong>Lyria 3.5 • صورة إلى أغنية</strong>
+              <span class="tool-badge blue">Image-to-Music</span>
+              <small class="muted">ارفع صورة منتجك أو إعلانك لتتحول إلى أغنية كاملة</small>
+            </button>
+            <button class="music-model-card" data-model="lyria-3-clip-preview">
+              <strong>Lyria 3 Clip • 30 ثانية</strong>
+              <span class="tool-badge violet">لوب سريع</span>
+              <small class="muted">مقطع 30 ثانية سريع جاهز للريلز والتيك توك</small>
+            </button>
+          </div>
+
+          <label class="field-label" for="musicPromptInput">اوصف الموسيقى أو الجنجل الإعلاني</label>
+          <textarea id="musicPromptInput" rows="2" placeholder="مثال: موسيقى إعلان قهوة مختصة صباحية، إيقاع دافئ مع عود عصري وبيانو..."></textarea>
+
+          <div class="chip-row" id="musicMoodChips">
+            <button class="chip sm" data-mood="Upbeat energetic modern commercial pop jingle">إعلان حماسي</button>
+            <button class="chip sm" data-mood="Luxury minimal cinematic ambient piano & strings">فاخر وهادئ</button>
+            <button class="chip sm" data-mood="Modern Arabic fusion with warm oud and crisp beat">إيقاع عربي حديث</button>
+            <button class="chip sm" data-mood="Warm chill lo-fi hip-hop beat for coffee & lifestyle reels">لو-فاي ناعم</button>
+            <button class="chip sm" data-mood="Epic inspiring orchestral swell for brand launch">سينمائي ملهم</button>
+          </div>
+
+          <div class="toggles-row">
+            <label class="toggle-label">
+              <input type="checkbox" id="musicInstrumentalToggle" checked />
+              <span>موسيقى بدون غناء (Instrumental)</span>
+            </label>
+            <label class="toggle-label" id="musicWavToggleWrap">
+              <input type="checkbox" id="musicWavToggle" checked />
+              <span>طلب جودة استوديو WAV (48 kHz)</span>
+            </label>
+          </div>
+
+          <div id="musicRefAudioWrap">
+            <label class="field-label" for="musicRefAudioInput">مرجع صوتي آلي (اختياري لـ Lyria 4)</label>
+            <input type="file" id="musicRefAudioInput" accept="audio/*" />
+            <div class="muted" id="musicRefAudioName"></div>
+          </div>
+
+          <div id="musicRefImageWrap" class="hidden">
+            <label class="field-label" for="musicRefImageInput">صورة لتحويلها إلى أغنية (Lyria 3.5)</label>
+            <input type="file" id="musicRefImageInput" accept="image/*" />
+            <img id="musicRefImagePreview" class="image-preview hidden" alt="صورة مرجعية للموسيقى" />
+          </div>
+
+          <button class="primary-btn full" id="musicGenerateBtn">🎵 إنتاج الموسيقى الآن</button>
+        </div>
+
+        <div class="card result-card hidden" id="musicResultCard">
+          <div class="row-between">
+            <div class="result-meta" id="musicResultMeta">المقطع جاهز للاستماع</div>
+            <button class="ghost-btn" id="musicNewSessionBtn">↻ مقطع جديد</button>
+          </div>
+          <audio id="musicAudioPlayer" controls loop class="audio-player hidden"></audio>
+          <pre class="result-text hidden" id="musicLyricsText"></pre>
+          <div class="action-bar">
+            <button class="ghost-btn" id="musicDownloadBtn">⬇️ تحميل الملف الصوتي</button>
+            <button class="primary-btn" id="musicSaveBtn">⭐ حفظ الوصف بالمكتبة</button>
+          </div>
+
+          <div id="musicEditPanel" class="edit-panel hidden">
+            <label class="field-label" for="musicEditInput">تعديل متعدد الجولات والطبقات (Stem Edit - Lyria 4)</label>
+            <div class="chip-row" id="musicQuickEditChips">
+              <button class="chip sm" data-edit="Increase energy and punchy rhythm during the chorus">ارفع الحماس</button>
+              <button class="chip sm" data-edit="Add a warm modern Arabic oud melody layer">أضف عود شرقي</button>
+              <button class="chip sm" data-edit="Remove heavy drums and soften the groove">خفف الطبول</button>
+              <button class="chip sm" data-edit="Make the ending smooth and atmospheric">خاتمة هادئة</button>
+            </div>
+            <div class="chat-composer">
+              <input type="text" id="musicEditInput" placeholder="اكتب التعديل المطلوب على المقطع الحالي..." />
+              <button class="primary-btn" id="musicApplyEditBtn">تطبيق التعديل</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: STRATEGIST CHAT -->
+      <section class="tab-panel" id="tab-chat">
+        <div class="panel-head row-between">
+          <div>
+            <h2 id="chatHeaderTitle">مستشار مُلهِم • المدير الإبداعي</h2>
+            <p class="muted" id="chatHeaderSub">Gemini Helium • متوازن للمهام العامة وبناء الهوية</p>
+          </div>
+          <button class="ghost-btn" id="clearChatBtn">🗑️ محادثة جديدة</button>
+        </div>
+
+        <div class="selector-group">
+          <div class="selector-label">الدور (System Instruction):</div>
+          <div class="chip-row" id="chatRoleRow">
+            <button class="chip sm active" data-role="CREATIVE_DIRECTOR">المدير الإبداعي</button>
+            <button class="chip sm" data-role="MARKET_STRATEGIST">محلل استراتيجي</button>
+            <button class="chip sm" data-role="COPYWRITER">كاتب إعلانات</button>
+            <button class="chip sm" data-role="QUICK_ASSISTANT">مساعد سريع</button>
+          </div>
+        </div>
+
+        <div class="selector-group">
+          <div class="selector-label">نموذج Gemini:</div>
+          <div class="chip-row" id="chatModelRow">
+            <button class="chip sm" data-model="gemini-4-carbon">Carbon عميق</button>
+            <button class="chip sm" data-model="gemini-4-neon">Neon متقدم</button>
+            <button class="chip sm active" data-model="gemini-helium">Helium عام</button>
+            <button class="chip sm" data-model="gemini-3.5-flash-lite">Flash سريع</button>
+          </div>
+        </div>
+
+        <div class="chat-box card" id="chatMessages"></div>
+
+        <div class="chip-row" id="chatStarterRow"></div>
+
+        <div class="preview-wrap hidden" id="chatImagePreviewWrap">
+          <img id="chatImagePreview" class="image-preview sm" alt="صورة مرفقة" />
+          <button class="ghost-btn" id="clearChatImageBtn">إزالة الصورة</button>
+        </div>
+
+        <div class="chat-composer">
+          <label class="ghost-btn attach-btn" for="chatFileInput" title="إرفاق صورة">🖼️</label>
+          <input type="file" id="chatFileInput" accept="image/*" class="hidden" />
+          <input type="text" id="chatInput" placeholder="اسأل ملهم عن حملتك، تسعيرك، أو فكرة محتوى..." />
+          <button class="primary-btn" id="chatSendBtn">إرسال</button>
+        </div>
+      </section>
+
+      <!-- TAB 6: BRAND & LIBRARY -->
+      <section class="tab-panel" id="tab-library">
+        <div class="panel-head row-between">
+          <div>
+            <h2>هوية براندي والمكتبة</h2>
+            <p class="muted">كل بياناتك محفوظة محلياً في متصفحك (وضع الضيف) مع تصدير واستيراد JSON.</p>
+          </div>
+          <div class="action-bar">
+            <label class="ghost-btn attach-btn" for="importLibraryInput">⬆️ استيراد JSON</label>
+            <input type="file" id="importLibraryInput" accept=".json,application/json" class="hidden" />
+            <button class="ghost-btn" id="exportLibraryBtn">⬇️ تصدير نسخة</button>
+          </div>
+        </div>
+
+        <div class="card form-card">
+          <h3>➕ إضافة / تحديث براند</h3>
+          <div class="grid-2">
+            <input type="text" id="brandNameInput" placeholder="اسم البراند *" />
+            <input type="text" id="brandIndustryInput" placeholder="المجال (عطور، أزياء، قهوة...) *" />
+          </div>
+          <input type="text" id="brandSloganInput" placeholder="الشعار اللفظي (Slogan)" />
+          <input type="text" id="brandAudienceInput" placeholder="الجمهور المستهدف" />
+          <div class="grid-2">
+            <input type="text" id="brandToneInput" placeholder="نبرة الصوت" value="فاخر وملهم" />
+            <select id="brandDialectInput">
+              <option>مصري احترافي</option>
+              <option>خليجي راقي</option>
+              <option>فصحى عصرية</option>
+              <option>شامي لطيف</option>
+            </select>
+          </div>
+          <div class="grid-2">
+            <button class="ghost-btn" id="aiBuildBrandBtn">✨ توليد الهوية بالذكاء الاصطناعي</button>
+            <button class="primary-btn" id="saveBrandBtn">حفظ البراند وتفعيله</button>
+          </div>
+        </div>
+
+        <h3 class="section-title">البراندات المحفوظة</h3>
+        <div id="brandsList" class="stack-list"></div>
+
+        <h3 class="section-title">مكتبة الإعلانات المحفوظة</h3>
+        <input type="search" id="librarySearchInput" class="search-input" placeholder="ابحث في حملاتك ونصوصك..." />
+        <div id="assetsList" class="stack-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Settings Modal (API Key stored ONLY in user's browser localStorage) -->
+  <div class="modal-backdrop hidden" id="settingsModal">
+    <div class="modal-card card">
+      <div class="row-between">
+        <h3>⚙️ إعدادات الذكاء الاصطناعي للويب</h3>
+        <button class="ghost-btn" id="closeSettingsBtn">✕</button>
+      </div>
+      <p class="muted">
+        هذه النسخة الثابتة تعمل في <strong>وضع الضيف</strong> بدون خادم خلفي. لتفعيل التوليد المباشر من المتصفح، أدخل مفتاح
+        Gemini API الخاص بك (يُحفظ فقط في متصفحك ولا يُرسل لأي طرف ثالث).
+      </p>
+      <label class="field-label" for="apiKeyInput">Gemini API Key</label>
+      <input type="password" id="apiKeyInput" placeholder="AIza..." />
+      <label class="field-label" for="modelSelect">النموذج الافتراضي للمصنع والبصريات</label>
+      <select id="modelSelect">
+        <option value="gemini-helium">gemini-helium (عام ومتوازن — افتراضي)</option>
+        <option value="gemini-4-carbon">gemini-4-carbon (تفكير عميق للخطط)</option>
+        <option value="gemini-4-neon">gemini-4-neon (تفاعلي متقدم)</option>
+        <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (فائق السرعة)</option>
+      </select>
+      <div class="action-bar">
+        <button class="ghost-btn" id="clearApiKeyBtn">مسح المفتاح</button>
+        <button class="primary-btn" id="saveApiKeyBtn">حفظ الإعدادات</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

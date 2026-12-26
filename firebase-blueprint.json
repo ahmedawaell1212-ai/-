@@ -1,0 +1,57 @@
+{
+  "entities": {
+    "BrandProfile": {
+      "title": "BrandProfile",
+      "description": "User-authored brand identity profile used to personalize all AI advertising outputs.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Brand name (1..80 chars)." },
+        "industry": { "type": "string", "description": "Industry or niche (1..60 chars)." },
+        "audience": { "type": "string", "description": "Target audience description (0..300 chars)." },
+        "tone": { "type": "string", "description": "Brand voice tone (1..40 chars)." },
+        "dialect": { "type": "string", "description": "Preferred Arabic dialect (1..40 chars)." },
+        "usp": { "type": "string", "description": "Unique selling proposition (0..400 chars)." },
+        "slogan": { "type": "string", "description": "Optional brand slogan (0..200 chars)." },
+        "mission": { "type": "string", "description": "Optional brand mission statement (0..600 chars)." },
+        "colorPalette": { "type": "array", "description": "Optional hex color strings (max 6 items)." },
+        "voicePillars": { "type": "array", "description": "Optional voice pillar tags (max 6 items)." },
+        "activeFlag": { "type": "boolean", "description": "Whether this brand is currently active in the studio." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["name", "industry", "audience", "tone", "dialect", "usp", "activeFlag", "createdAt", "updatedAt"]
+    },
+    "AdAsset": {
+      "title": "AdAsset",
+      "description": "Saved AI-generated campaign, ad copy, script, hook set, audit, image prompt, or chat insight.",
+      "type": "object",
+      "properties": {
+        "brandId": { "type": "string", "description": "Associated brand document ID or empty string (0..128 chars)." },
+        "brandName": { "type": "string", "description": "Associated brand name snapshot (0..80 chars)." },
+        "assetType": {
+          "type": "string",
+          "enum": ["CAMPAIGN", "COPY", "HOOKS", "SCRIPT", "AUDIT", "IMAGE_PROMPT", "CHAT_NOTE", "REWRITE"],
+          "description": "Category of saved AI advertising asset."
+        },
+        "platform": { "type": "string", "description": "Target ad platform label (0..40 chars)." },
+        "title": { "type": "string", "description": "Short title for library display (1..140 chars)." },
+        "content": { "type": "string", "description": "Full Arabic/bilingual generated content (1..20000 chars)." },
+        "score": { "type": "integer", "description": "Optional audit score between 0 and 100." },
+        "pinned": { "type": "boolean", "description": "Whether the asset is pinned/favorited by the user." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["brandId", "brandName", "assetType", "platform", "title", "content", "pinned", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/brands/{brandId}": {
+      "schema": { "$ref": "#/entities/BrandProfile" },
+      "description": "Private user-scoped brand identity profiles."
+    },
+    "/users/{userId}/assets/{assetId}": {
+      "schema": { "$ref": "#/entities/AdAsset" },
+      "description": "Private user-scoped saved AI advertising assets and campaigns."
+    }
+  }
+}

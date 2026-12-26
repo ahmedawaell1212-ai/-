@@ -1,0 +1,6 @@
+{
+  "name": "ملهم",
+  "description": "مساعد ذكاء اصطناعي متكامل لبناء هوية البراند وصناعة الحملات والإعلانات الإبداعية",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
